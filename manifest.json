@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "eby.weather",
+  "name": "Sourpuss Weather",
+  "version": "1.0.0",
+  "author": "eby",
+  "description": "Omarchy Weather with a pixel cat and 250 comments about the forecast, time and moon phase",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Sourpuss Weather",
+    "description": "Omarchy Weather with a pixel cat and 250 comments about the forecast, time and moon phase",
+    "category": "Info",
+    "allowMultiple": false,
+    "settingsForm": "weatherSettings"
+  },
+  "omarchy": {
+    "clonedFrom": "omarchy.weather"
+  }
+}
