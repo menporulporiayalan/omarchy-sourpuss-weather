@@ -8,7 +8,15 @@ Open the weather panel to get a new remark. The English collection includes 248 
 
 ## Install
 
-Tested on Omarchy 4.6.1. Download the source ZIP, extract it, and run these commands from the folder containing `manifest.json`. If you already have a plugin called `eby.weather`, keep it in place and resolve the name conflict first.
+Tested on Omarchy 4.6.1. If you already have a plugin called `eby.weather`, keep it in place and resolve the name conflict first.
+
+```bash
+omarchy plugin add https://github.com/menporulporiayalan/omarchy-sourpuss-weather.git --enable
+```
+
+### Manual installation
+
+Alternatively, download the [release ZIP](https://github.com/menporulporiayalan/omarchy-sourpuss-weather/releases/latest), extract it, and run these commands from the folder containing `manifest.json`.
 
 ```bash
 omarchy plugin validate "$PWD" &&
