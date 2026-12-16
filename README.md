@@ -1,14 +1,24 @@
 # Sourpuss Weather
 
-A small cat with strong opinions about your forecast. Sourpuss adds one line below Omarchy’s three-day forecast and keeps the usual weather icon and location controls.
+**A grumpy pixel cat for Omarchy’s three-day forecast.**
 
-![A pixel cat complaining about half a moon and a sky full of dirty dishwater](preview.png)
+![Three examples of the cat commenting on cloudy weather, including “The sky looks like the water you rinsed the mop in.”](preview.gif)
 
-Open the weather panel to get a new remark. The English collection includes 248 jokes and two loading lines. Some contain profanity. The cat picks lines for local daylight and current conditions, with occasional jokes about one of eight moon phases estimated on your device.
+Click the weather icon in your Omarchy bar. Below the forecast, a tiny cat delivers its verdict. Open the panel again for another line. The GIF shows three real examples. [View a still screenshot](preview.png).
+
+| When | The cat says |
+| --- | --- |
+| Rain at night | “One drip every eleven seconds. Ask me how I know.” |
+| Wind during the day | “The neighbour’s pants have landed. No sign of the neighbour.” |
+| New moon and heat | “Who turned off the light and left the oven on?” |
+
+Sourpuss picks from **248 jokes and two loading lines** in English. Some contain profanity. It uses the forecast location’s sunrise and sunset when available and estimates eight moon phases locally. The weather icon, location controls and forecast come from Omarchy Weather.
 
 ## Install
 
-Tested on Omarchy 4.6.1. If you already have a plugin called `eby.weather`, keep it in place and resolve the name conflict first.
+Tested on **Omarchy 4.6.1** with its Quickshell bar, Git and curl. No API key required. The plugin runs inside the shell with your user permissions. Review the code before installing.
+
+Enabling Sourpuss replaces the built-in Weather widget. If you already have a plugin called `eby.weather`, resolve that name conflict first.
 
 ```bash
 omarchy plugin add https://github.com/menporulporiayalan/omarchy-sourpuss-weather.git --enable
@@ -27,11 +37,23 @@ omarchy-shell shell rescanPlugins &&
 omarchy plugin enable eby.weather
 ```
 
-This switches the built-in Weather widget to the customized version. If the old panel stays visible, run `omarchy restart shell`. To switch back, run `omarchy plugin disable eby.weather` followed by `omarchy plugin enable omarchy.weather`.
+## Restore the original widget
+
+If the panel hasn’t changed after installation, run `omarchy restart shell`. To switch back while keeping Sourpuss installed, run the first two commands below. The last command removes Sourpuss from your plugins directory.
+
+```bash
+omarchy plugin disable eby.weather
+omarchy plugin enable omarchy.weather
+omarchy plugin remove eby.weather
+```
 
 ## Location and network
 
 The panel inherits Omarchy Weather’s periodic refresh, normally every 15 minutes. Automatic location uses geo.omarchy.org. Location searches and forecasts can send place names or coordinates to [Open-Meteo](https://open-meteo.com/) and [wttr.in](https://wttr.in/). Set a city in Weather to avoid automatic IP-based location lookup. The jokes and lunar calculation work locally.
+
+## Suggest a joke
+
+[Open an issue](https://github.com/menporulporiayalan/omarchy-sourpuss-weather/issues/new) with the weather, time of day and your one-liner. For example, what would the cat say about fog on a full moon?
 
 ## Development
 
